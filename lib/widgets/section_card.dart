@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../utils/colors.dart';
 
-// a simple card with a title and content
-// used in both edit and preview screens
 class SectionCard extends StatelessWidget {
   final String title;
   final IconData icon;

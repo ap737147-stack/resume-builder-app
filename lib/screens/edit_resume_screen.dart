@@ -15,7 +15,6 @@ class EditResumeScreen extends StatefulWidget {
 }
 
 class _EditResumeScreenState extends State<EditResumeScreen> {
-  // form key so we can call _formKey.currentState!.validate()
   final _formKey = GlobalKey<FormState>();
 
   late TextEditingController _nameCtrl;
@@ -67,7 +66,6 @@ class _EditResumeScreenState extends State<EditResumeScreen> {
   String? _validatePhone(String? val) {
     if (val == null || val.trim().isEmpty) return 'Phone number is required';
 
-    // strip spaces, dashes, brackets to check only digits
     final digitsOnly = val.replaceAll(RegExp(r'[\s\-\(\)\+]'), '');
 
     if (!RegExp(r'^\d+$').hasMatch(digitsOnly)) {
@@ -90,7 +88,6 @@ class _EditResumeScreenState extends State<EditResumeScreen> {
   void _goToPreview() {
     final isValid = _formKey.currentState!.validate();
     if (!isValid) {
-      // scroll to top so user sees the errors
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please fix the errors before previewing'),
